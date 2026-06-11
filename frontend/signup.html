@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK Funeral Service – Create Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f0f;
+  --bg2: #141516;
+  --surface: #1a1b1c;
+  --surface2: #222324;
+  --border: #2a2b2c;
+  --gold: #c9a96e;
+  --gold-light: #e0c48a;
+  --gold-dim: rgba(201,169,110,0.12);
+  --text: #e8e4dc;
+  --text-muted: #8a8680;
+  --red: #c0392b;
+  --green: #27ae60;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  display: flex;
+  min-height: 100vh;
+}
+
+.left-panel {
+  width: 42%;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,169,110,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 52px;
+}
+
+.brand-icon {
+  width: 44px; height: 44px;
+  background: var(--gold);
+  color: #0e0f0f;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  border-radius: 6px;
+}
+
+.brand-text { display: flex; flex-direction: column; }
+.brand-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--gold); line-height: 1; }
+.brand-sub  { font-size: 0.68rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 3px; }
+
+.panel-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.panel-heading em { font-style: italic; color: var(--gold); }
+
+.panel-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 44px;
+}
+
+.steps { display: flex; flex-direction: column; gap: 20px; }
+.step  { display: flex; gap: 14px; align-items: flex-start; }
+.step-num {
+  width: 28px; height: 28px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-info h4 { font-size: 0.85rem; font-weight: 500; margin-bottom: 2px; }
+.step-info p  { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+
+/* RIGHT */
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 40px;
+  overflow-y: auto;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 480px;
+}
+
+.form-title    { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 500; margin-bottom: 4px; }
+.form-subtitle { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 30px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-group.full { grid-column: 1 / -1; }
+
+.form-group label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  width: 100%;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.08);
+}
+
+.form-group input::placeholder { color: var(--text-muted); opacity: 0.5; }
+
+/* Password strength */
+.strength-bar {
+  height: 4px;
+  background: var(--surface2);
+  border-radius: 2px;
+  margin-top: 6px;
+  overflow: hidden;
+}
+.strength-fill {
+  height: 100%;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.3s, background 0.3s;
+}
+.strength-label { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }
+
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.terms input[type="checkbox"] {
+  width: 16px; height: 16px;
+  accent-color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.terms a { color: var(--gold); text-decoration: none; }
+
+.error-msg {
+  background: rgba(192,57,43,0.1);
+  border: 1px solid rgba(192,57,43,0.3);
+  color: #e57373;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+  display: none;
+}
+.error-msg.show { display: block; }
+
+.success-msg {
+  background: rgba(39,174,96,0.1);
+  border: 1px solid rgba(39,174,96,0.3);
+  color: #81c784;
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  display: none;
+  text-align: center;
+  line-height: 1.6;
+}
+.success-msg.show { display: block; }
+
+.btn-signup {
+  width: 100%;
+  background: var(--gold);
+  color: #0e0f0f;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.18s, transform 0.1s;
+  margin-bottom: 22px;
+}
+.btn-signup:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-signup:active { transform: translateY(0); }
+
+.form-footer { text-align: center; font-size: 0.8rem; color: var(--text-muted); }
+.form-footer a { color: var(--gold); text-decoration: none; font-weight: 500; }
+
+.section-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 14px;
+  margin-top: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(14,15,15,0.3);
+  border-top-color: #0e0f0f;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .left-panel { display: none; }
+  .right-panel { padding: 32px 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT -->
+<div class="left-panel">
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    <div class="brand-text">
+      <span class="brand-name">MK Funeral Service</span>
+      <span class="brand-sub">Management System</span>
+    </div>
+  </div>
+
+  <h1 class="panel-heading">Join us &amp;<br>let us <em>support</em><br>your family.</h1>
+  <p class="panel-sub">Create your account to track your funeral arrangements, view receipts, and communicate with our team — all in one place.</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-info"><h4>Create your account</h4><p>Fill in your personal details and choose a secure password.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-info"><h4>Log in to your dashboard</h4><p>Access your personal client dashboard instantly.</p></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-info"><h4>Track your arrangements</h4><p>View bookings, payments, and communicate with our team.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT -->
+<div class="right-panel">
+  <div class="form-box">
+    <h2 class="form-title">Create Account</h2>
+    <p class="form-subtitle">All fields marked with * are required.</p>
+
+    <div class="error-msg"   id="errorMsg"></div>
+    <div class="success-msg" id="successMsg">
+      ✓ Account created successfully!<br>
+      Redirecting you to the login page…
+    </div>
+
+    <!-- Personal Info -->
+    <div class="section-label">Personal Information</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>First Name *</label>
+        <input type="text" id="sg_firstname" placeholder="e.g. Nomsa">
+      </div>
+      <div class="form-group">
+        <label>Last Name *</label>
+        <input type="text" id="sg_lastname" placeholder="e.g. Dlamini">
+      </div>
+      <div class="form-group full">
+        <label>Email Address *</label>
+        <input type="email" id="sg_email" placeholder="you@example.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="sg_phone" placeholder="083 000 0000">
+      </div>
+      <div class="form-group">
+        <label>ID Number</label>
+        <input type="text" id="sg_idnum" placeholder="13-digit SA ID (optional)">
+      </div>
+      <div class="form-group full">
+        <label>Home Address</label>
+        <input type="text" id="sg_address" placeholder="Street, Town, Province">
+      </div>
+      <div class="form-group full">
+        <label>Nearest Branch *</label>
+        <select id="sg_branch">
+          <option value="">Select your nearest branch</option>
+          <option value="1">Stanger</option>
+          <option value="2">Kwa Maphumulo</option>
+          <option value="3">Swaziland</option>
+          <option value="4">Kraan Skop</option>
+          <option value="5">Pongola</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Security -->
+    <div class="section-label" style="margin-top:8px">Security</div>
+    <div class="form-group">
+      <label>Password *</label>
+      <input type="password" id="sg_password" placeholder="Min. 8 characters" oninput="checkStrength(this.value)">
+      <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+      <div class="strength-label" id="strengthLabel">Enter a password</div>
+    </div>
+    <div class="form-group">
+      <label>Confirm Password *</label>
+      <input type="password" id="sg_confirm" placeholder="Re-enter password">
+    </div>
+
+    <div class="terms">
+      <input type="checkbox" id="sg_terms">
+      <label for="sg_terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. My personal information will only be used for funeral service arrangements.</label>
+    </div>
+
+    <button class="btn-signup" id="signupBtn" onclick="handleSignup()">Create My Account</button>
+
+    <div class="form-footer">
+      Already have an account? <a href="index.html">Sign in here</a>
+    </div>
+  </div>
+</div>
+
+<script src="../supabase.js"></script>
+<script>
+  // If a session already exists, show a sign-out prompt instead of redirecting immediately.
+  const existing = getSession()
+  if (existing) {
+    const errorEl = document.getElementById('errorMsg')
+    const signupBtn = document.getElementById('signupBtn')
+    errorEl.innerHTML = `You are already signed in as <strong>${existing.name}</strong>. Click the button below to sign out and create a new account.`
+    errorEl.classList.add('show')
+    signupBtn.textContent = 'Sign out to continue'
+    signupBtn.onclick = () => { clearSession(); window.location.reload(); }
+    signupBtn.disabled = false
+  }
+
+  function checkStrength(pw) {
+    const fill  = document.getElementById('strengthFill')
+    const label = document.getElementById('strengthLabel')
+    let score = 0
+    if (pw.length >= 8)          score++
+    if (/[A-Z]/.test(pw))        score++
+    if (/[0-9]/.test(pw))        score++
+    if (/[^a-zA-Z0-9]/.test(pw)) score++
+    const map = [
+      { w:'0%',   bg:'transparent', txt:'Enter a password' },
+      { w:'25%',  bg:'#c0392b',     txt:'Weak'             },
+      { w:'50%',  bg:'#e67e22',     txt:'Fair'             },
+      { w:'75%',  bg:'#f1c40f',     txt:'Good'             },
+      { w:'100%', bg:'#27ae60',     txt:'Strong ✓'         },
+    ]
+    fill.style.width      = map[score].w
+    fill.style.background = map[score].bg
+    label.textContent     = map[score].txt
+  }
+
+  async function handleSignup() {
+    const firstname = document.getElementById('sg_firstname').value.trim()
+    const lastname  = document.getElementById('sg_lastname').value.trim()
+    const email     = document.getElementById('sg_email').value.trim().toLowerCase()
+    const phone     = document.getElementById('sg_phone').value.trim()
+    const branch    = document.getElementById('sg_branch').value        // e.g. "1"
+    const password  = document.getElementById('sg_password').value
+    const confirm   = document.getElementById('sg_confirm').value
+    const terms     = document.getElementById('sg_terms').checked
+    const idnum     = document.getElementById('sg_idnum').value.trim()
+    const address   = document.getElementById('sg_address').value.trim()
+    const errorEl   = document.getElementById('errorMsg')
+    const btn       = document.getElementById('signupBtn')
+
+    errorEl.classList.remove('show')
+
+    // ── Validation ─────────────────────────────────────────
+    if (!firstname || !lastname || !email || !phone || !branch || !password || !confirm) {
+      errorEl.textContent = 'Please fill in all required fields.'
+      errorEl.classList.add('show'); return
+    }
+    if (!/\S+@\S+\.\S+/.test(email)) {
+      errorEl.textContent = 'Please enter a valid email address.'
+      errorEl.classList.add('show'); return
+    }
+    if (password.length < 8) {
+      errorEl.textContent = 'Password must be at least 8 characters.'
+      errorEl.classList.add('show'); return
+    }
+    if (password !== confirm) {
+      errorEl.textContent = 'Passwords do not match.'
+      errorEl.classList.add('show'); return
+    }
+    if (!terms) {
+      errorEl.textContent = 'You must agree to the terms to create an account.'
+      errorEl.classList.add('show'); return
+    }
+
+    btn.innerHTML = '<span class="spinner"></span>Creating account…'
+    btn.disabled  = true
+
+    try {
+      // 1. Check if email already exists in Supabase
+      const { data: existing } = await sb.selectOne('users', 'id', `email=ilike.${encodeURIComponent(email)}`)
+      if (existing) {
+        throw new Error('An account with this email already exists. Please log in instead.')
+      }
+
+      // 2. Hash the password (SHA-256 for this demo)
+      const password_hash = await hashPassword(password)
+
+      // 3. Insert new user into Supabase users table
+      const { data: newUser, error: insertErr } = await sb.insert('users', {
+        full_name:     firstname + ' ' + lastname,
+        email,
+        phone,
+        password_hash,
+        role:          'customer',
+        id_number:     idnum   || null,
+        address:       address || null,
+        branch_id:     parseInt(branch),
+        plan_status:   'none',
+      })
+
+      if (insertErr) {
+        throw new Error('Could not create account. Please try again.')
+      }
+
+      const userId = Array.isArray(newUser) ? newUser[0]?.id : newUser?.id
+
+      // 4. Create a register record (tracks sign-up date & verification status)
+      if (userId) {
+        await sb.insert('register', {
+          user_id:             userId,
+          verification_status: 'pending',
+        })
+      }
+
+      // 5. Show success and redirect to login
+      document.getElementById('successMsg').classList.add('show')
+      btn.style.display = 'none'
+      setTimeout(() => { window.location.href = 'login.html' }, 2200)
+
+    } catch (err) {
+      btn.innerHTML = 'Create My Account'
+      btn.disabled  = false
+      errorEl.textContent = err.message || 'Registration failed. Please try again.'
+      errorEl.classList.add('show')
+    }
+  }
+</script>
+</body>
+</html>

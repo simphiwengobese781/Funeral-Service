@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK Funeral Service – Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f0f;
+  --bg2: #141516;
+  --surface: #1a1b1c;
+  --surface2: #222324;
+  --border: #2a2b2c;
+  --gold: #c9a96e;
+  --gold-light: #e0c48a;
+  --gold-dim: rgba(201,169,110,0.12);
+  --text: #e8e4dc;
+  --text-muted: #8a8680;
+  --red: #c0392b;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* LEFT PANEL */
+.left-panel {
+  width: 55%;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.left-panel::before {
+  content: '';
+  position: absolute;
+  top: -120px; left: -120px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(201,169,110,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.left-panel::after {
+  content: '';
+  position: absolute;
+  bottom: -80px; right: -80px;
+  width: 350px; height: 350px;
+  background: radial-gradient(circle, rgba(201,169,110,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 60px;
+}
+
+.brand-icon {
+  width: 44px; height: 44px;
+  background: var(--gold);
+  color: #0e0f0f;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.brand-text { display: flex; flex-direction: column; }
+.brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.brand-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.panel-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 24px;
+  max-width: 420px;
+}
+
+.panel-heading em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.panel-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  max-width: 380px;
+  margin-bottom: 50px;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.feature-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* RIGHT PANEL – FORM */
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+}
+
+.form-box {
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.form-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 36px;
+}
+
+.role-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 28px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.role-tab {
+  flex: 1;
+  padding: 10px 0;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--surface2);
+  color: var(--text-muted);
+  border: none;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.role-tab.active {
+  background: var(--gold-dim);
+  color: var(--gold);
+  border-bottom: 2px solid var(--gold);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.form-group input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  width: 100%;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.08);
+}
+
+.form-group input::placeholder { color: var(--text-muted); opacity: 0.5; }
+
+.forgot-link {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  display: block;
+  text-align: right;
+  margin-top: -10px;
+  margin-bottom: 22px;
+  transition: color 0.15s;
+}
+.forgot-link:hover { color: var(--gold); }
+
+.error-msg {
+  background: rgba(192,57,43,0.1);
+  border: 1px solid rgba(192,57,43,0.3);
+  color: #e57373;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 18px;
+  display: none;
+}
+
+.error-msg.show { display: block; }
+
+.btn-login {
+  width: 100%;
+  background: var(--gold);
+  color: #0e0f0f;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.18s, transform 0.1s;
+  margin-bottom: 22px;
+}
+
+.btn-login:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-login:active { transform: translateY(0); }
+
+.form-footer {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.form-footer a {
+  color: var(--gold);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.form-footer a:hover { text-decoration: underline; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* Loading spinner */
+.spinner {
+  display: inline-block;
+  width: 14px; height: 14px;
+  border: 2px solid rgba(14,15,15,0.3);
+  border-top-color: #0e0f0f;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .left-panel { display: none; }
+  .right-panel { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT -->
+<div class="left-panel">
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    <div class="brand-text">
+      <span class="brand-name">MK Funeral Service</span>
+      <span class="brand-sub">Management System</span>
+    </div>
+  </div>
+
+  <h1 class="panel-heading">Serving families<br>with <em>dignity</em><br>and care.</h1>
+  <p class="panel-sub">A centralised digital platform connecting all five branches — Stanger, Kwa Maphumulo, Swaziland, Kraan Skop and Pongola.</p>
+
+  <div class="features">
+    <div class="feature-item"><span class="feature-dot"></span> Real-time funeral booking management</div>
+    <div class="feature-item"><span class="feature-dot"></span> Centralised client and payment records</div>
+    <div class="feature-item"><span class="feature-dot"></span> Multi-branch inventory tracking</div>
+    <div class="feature-item"><span class="feature-dot"></span> Executive performance dashboards</div>
+  </div>
+</div>
+
+<!-- RIGHT -->
+<div class="right-panel">
+  <div class="form-box">
+    <h2 class="form-title">Welcome back</h2>
+    <p class="form-subtitle">Sign in to your account to continue.</p>
+
+    <!-- Role Tabs -->
+    <div class="role-tabs">
+      <button class="role-tab active" id="tab-admin"    onclick="setRole('admin')">🔐 Admin</button>
+      <button class="role-tab"        id="tab-customer" onclick="setRole('customer')">👤 Customer</button>
+    </div>
+
+    <div class="error-msg" id="errorMsg">Invalid email or password. Please try again.</div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+    </div>
+
+    <a href="#" class="forgot-link">Forgot your password?</a>
+
+    <button class="btn-login" id="loginBtn" onclick="handleLogin()">Sign In</button>
+
+    <div class="divider">or</div>
+
+    <div class="form-footer">
+      Don't have an account? <a href="signup.html">Create one here</a>
+    </div>
+  </div>
+</div>
+
+<script src="../supabase.js"></script>
+<script>
+  // ── Redirect if already logged in ────────────────────────
+  const existing = getSession()
+  if (existing) {
+    window.location.href = existing.role === 'admin' ? 'admin.html' : 'clientDashboard.html'
+  }
+
+  let currentRole = 'admin'
+
+  function setRole(role) {
+    currentRole = role
+    document.getElementById('tab-admin').classList.toggle('active',    role === 'admin')
+    document.getElementById('tab-customer').classList.toggle('active', role === 'customer')
+    document.getElementById('errorMsg').classList.remove('show')
+    document.getElementById('loginEmail').value    = ''
+    document.getElementById('loginPassword').value = ''
+  }
+
+  async function handleLogin() {
+    const email    = document.getElementById('loginEmail').value.trim().toLowerCase()
+    const password = document.getElementById('loginPassword').value
+    const btn      = document.getElementById('loginBtn')
+    const errorEl  = document.getElementById('errorMsg')
+
+    if (!email || !password) {
+      errorEl.textContent = 'Please enter your email and password.'
+      errorEl.classList.add('show'); return
+    }
+
+    btn.innerHTML = '<span class="spinner"></span>Signing in…'
+    btn.disabled  = true
+    errorEl.classList.remove('show')
+
+    try {
+      // 1. Look up user by email and role in Supabase (case-insensitive email match)
+      const { data: user, error } = await sb.selectOne(
+        'users',
+        'id,full_name,email,password_hash,role,branch_id,plan_id,plan_status',
+        `email=ilike.${encodeURIComponent(email)}&role=eq.${currentRole}`
+      )
+
+      if (error || !user) {
+        const { data: roleMatch } = await sb.selectOne('users', 'role', `email=ilike.${encodeURIComponent(email)}`)
+        if (roleMatch) {
+          throw new Error(`This email is registered as ${roleMatch.role}. Please choose the correct role tab.`)
+        }
+        throw new Error('No account found with that email for the selected role.')
+      }
+
+      // 2. Verify password
+      const match = await checkPassword(password, user.password_hash)
+      if (!match) {
+        throw new Error('Incorrect password. Please try again.')
+      }
+
+      // 3. Log the login in login_history table
+      await sb.insert('login_history', {
+        user_id:      user.id,
+        ip_address:   'client',
+        device_info:  navigator.userAgent.slice(0, 200),
+        success_flag: true,
+      })
+
+      // 4. Update last_login on user record
+      await sb.update('users', { last_login: new Date().toISOString() }, `id=eq.${user.id}`)
+
+      // 5. Save session and redirect
+      setSession({
+        id:          user.id,
+        name:        user.full_name,
+        email:       user.email,
+        role:        user.role,
+        branch_id:   user.branch_id,
+        plan_id:     user.plan_id,
+        plan_status: user.plan_status,
+      })
+
+      window.location.href = user.role === 'admin' ? 'admin.html' : 'clientDashboard.html'
+
+    } catch (err) {
+      btn.innerHTML = 'Sign In'
+      btn.disabled  = false
+      errorEl.textContent = err.message || 'Login failed. Please try again.'
+      errorEl.classList.add('show')
+
+      // Log failed attempt
+      await sb.insert('login_history', {
+        ip_address:   'client',
+        device_info:  navigator.userAgent.slice(0, 200),
+        success_flag: false,
+      }).catch(() => {})
+    }
+  }
+
+  // Enter key support
+  document.addEventListener('keydown', e => { if (e.key === 'Enter') handleLogin() })
+</script>
+</body>
+</html>
