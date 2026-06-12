@@ -113,7 +113,7 @@ function clearSession() {
 // Redirect to login if not logged in
 function requireAuth(role) {
   const user = getSession()
-  if (!user) { window.location.href = 'login.html'; return null }
+  if (!user) { window.location.href = 'index.html'; return null }
   if (role && user.role !== role) {
     window.location.href = user.role === 'admin' ? 'index.html' : 'clientDashboard.html'
     return null
