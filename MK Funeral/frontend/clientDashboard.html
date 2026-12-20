@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MK Funeral Service – Client Portal</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>html { visibility: hidden; }</style>
 <style>
 /* ── VARIABLES ── */
 :root {
@@ -473,9 +474,9 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
   ═══════════════════════════════════ -->
   <section class="page" id="page-payments">
     <div class="stats-row" style="grid-template-columns:repeat(3,1fr)">
-      <div class="stat-card"><div class="stat-lbl">Total Paid (All Time)</div><div class="stat-num" id="pay-total">R 0</div></div>
-      <div class="stat-card"><div class="stat-lbl">Current Monthly Premium</div><div class="stat-num" id="pay-monthly">R 0</div></div>
-      <div class="stat-card"><div class="stat-lbl">Next Payment Due</div><div class="stat-num" id="pay-next-due">—</div></div>
+      <div class="stat-card"><div class="stat-lbl">Total Paid (All Time)</div><div class="stat-num">R 1,950</div></div>
+      <div class="stat-card"><div class="stat-lbl">Current Monthly Premium</div><div class="stat-num" id="pay-monthly">R 390</div></div>
+      <div class="stat-card"><div class="stat-lbl">Next Payment Due</div><div class="stat-num" style="font-size:1.1rem">1 Jul 2026</div></div>
     </div>
 
     <div class="card" style="margin-bottom:18px">
@@ -722,8 +723,9 @@ body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;fon
 <script src="supabase.js"></script>
 <script>
 /* ── AUTH GUARD ── */
-const USER = requireAuth('customer')
-if (!USER) throw new Error('Not authenticated')
+// requireAuth() is defined in supabase.js (loaded above).
+// It redirects automatically if no session or wrong role.
+const USER = (typeof requireAuth === 'function') ? requireAuth('customer') : null
 
 /* ── GRADE DEFINITIONS ── */
 const GRADES = {
@@ -778,10 +780,29 @@ const GRADES = {
 // State is persisted in localStorage so it survives page refresh.
 // A brand-new account starts with no grade, no members, no payments.
 function loadState(){
-  const key = 'mk_state_' + (USER.email||'guest')
+  const key = (DEMO_MODE ? 'mk_state_demo_' : 'mk_state_') + (USER.email||'guest')
   const saved = localStorage.getItem(key)
   if(saved){
     try{ return JSON.parse(saved) }catch(e){}
+  }
+  // Demo mode: start with a fully populated Gold account so the portal looks alive
+  if (typeof DEMO_MODE !== 'undefined' && DEMO_MODE) {
+    const today = new Date()
+    const mk = (monthsAgo) => { const d = new Date(today.getFullYear(), today.getMonth() - monthsAgo, 1); return d }
+    const pay = (n, i) => { const d = mk(i); return {
+      id: 'RC-' + String(n).padStart(3,'0'),
+      period: d.toLocaleString('en-ZA',{month:'short',year:'numeric'}),
+      amount: 390, method: 'EFT', date: d.toISOString().split('T')[0], status: 'Paid in Full' } }
+    return {
+      selectedGrade: 'gold', extraMembers: 2, selectedPayMethod: 'EFT', currentGrade: 'gold',
+      members: [
+        { id: 1, first: 'Nomsa',  last: 'Dlamini', rel: 'Main Member (You)', dob: '', idNum: '' },
+        { id: 2, first: 'Sipho',  last: 'Dlamini', rel: 'Spouse / Partner',  dob: '1980-03-14', idNum: '' },
+        { id: 3, first: 'Zanele', last: 'Dlamini', rel: 'Child',             dob: '2005-07-22', idNum: '' },
+      ],
+      payments: [pay(5,0), pay(4,1), pay(3,2), pay(2,3), pay(1,4)],
+      paymentDetails: { EFT: { holder: 'Nomsa Dlamini', bank: 'Standard Bank', accNum: '1234567890', accType: 'Cheque', branchCode: '051001' } },
+    }
   }
   return {
     selectedGrade:  null,   // null = no plan chosen yet
@@ -794,7 +815,7 @@ function loadState(){
   }
 }
 function saveState(){
-  const key = 'mk_state_' + (USER.email||'guest')
+  const key = (DEMO_MODE ? 'mk_state_demo_' : 'mk_state_') + (USER.email||'guest')
   localStorage.setItem(key, JSON.stringify(STATE))
 }
 const STATE = loadState()
@@ -805,7 +826,7 @@ function fmtMoney(n){return'R '+Number(n).toLocaleString('en-ZA',{minimumFractio
 function showToast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),3400)}
 function openModal(id){document.getElementById(id).classList.add('open')}
 function closeModal(id){document.getElementById(id).classList.remove('open')}
-function logout(){clearSession();window.location.href='index.html'}
+function logout(){exitDemo()}
 
 document.querySelectorAll('.modal-overlay').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeModal(o.id)}))
 
@@ -1193,60 +1214,29 @@ function removeMember(id){
 
 /* ── PAYMENTS ── */
 function renderPayments(){
-  const g = GRADES[STATE.currentGrade] || { name:'N/A', basePrice:0, extraPrice:0 }
-  const total = g.basePrice + Math.max(0, STATE.members.length - 1) * g.extraPrice
-  const paidPayments = STATE.payments.filter(p => p.status === 'Paid in Full')
-  const totalPaid = paidPayments.reduce((sum, p) => sum + Number(p.amount || 0), 0)
-  const nextDueDate = computeNextDueDate(paidPayments)
+  const g=GRADES[STATE.currentGrade]
+  const total=g.basePrice+(STATE.members.length-1)*g.extraPrice
+  document.getElementById('pay-monthly').textContent=fmtMoney(total)
 
-  document.getElementById('pay-total').textContent = fmtMoney(totalPaid)
-  document.getElementById('pay-monthly').textContent = fmtMoney(total)
-  document.getElementById('pay-next-due').textContent = nextDueDate ? fmt(nextDueDate.toISOString().split('T')[0]) : 'Due now'
+  document.getElementById('payHistBody').innerHTML=STATE.payments.map(p=>`
+    <tr>
+      <td><strong>${p.id}</strong></td>
+      <td style="color:var(--muted)">${p.period}</td>
+      <td style="color:var(--gold)">${fmtMoney(p.amount)}</td>
+      <td style="color:var(--muted)">${p.method}</td>
+      <td>${fmt(p.date)}</td>
+      <td><span class="badge b-green">${p.status}</span></td>
+      <td><button class="btn-sm" onclick="printReceipt('${p.id}')">🖨</button></td>
+    </tr>`).join('')
 
-  document.getElementById('payHistBody').innerHTML = STATE.payments.length
-    ? STATE.payments.map(p => `
-      <tr>
-        <td><strong>${p.id}</strong></td>
-        <td style="color:var(--muted)">${p.period}</td>
-        <td style="color:var(--gold)">${fmtMoney(p.amount)}</td>
-        <td style="color:var(--muted)">${p.method}</td>
-        <td>${fmt(p.date)}</td>
-        <td><span class="badge ${p.status === 'Paid in Full' ? 'b-green' : p.status === 'Pending Verification' ? 'b-gold' : 'b-red'}">${p.status}</span></td>
-        <td><button class="btn-sm" onclick="printReceipt('${p.id}')">🖨</button></td>
-      </tr>`).join('')
-    : '<tr><td colspan="7" style="color:var(--muted);padding:16px">No payments have been recorded yet.</td></tr>'
-
-  document.getElementById('upcomingPayBody').innerHTML = generateUpcomingPayments(nextDueDate, total, 3, g.name)
-}
-
-function computeNextDueDate(paidPayments){
-  const today = new Date()
-  const paidDates = paidPayments
-    .map(p => new Date(p.date))
-    .filter(d => !Number.isNaN(d))
-    .sort((a,b) => b - a)
-
-  if (!paidDates.length) {
-    return new Date(today.getFullYear(), today.getMonth() + 1, 1)
-  }
-
-  const lastPaid = paidDates[0]
-  const candidate = new Date(lastPaid.getFullYear(), lastPaid.getMonth() + 1, 1)
-  return candidate > today ? candidate : new Date(today.getFullYear(), today.getMonth() + 1, 1)
-}
-
-function generateUpcomingPayments(startDate, amount, count, planName){
-  if (!startDate) return '<tr><td colspan="3" style="color:var(--muted);padding:16px">No upcoming payments scheduled yet.</td></tr>'
-  let next = new Date(startDate)
-  return Array.from({ length: count }, () => {
-    const row = `<tr>
-      <td>${fmt(next.toISOString().split('T')[0])}</td>
-      <td style="color:var(--gold)">${fmtMoney(amount)}</td>
-      <td style="color:var(--muted)">Monthly premium – ${planName} Grade (${STATE.members.length} members)</td>
-    </tr>`
-    next = new Date(next.getFullYear(), next.getMonth() + 1, 1)
-    return row
-  }).join('')
+  // Upcoming 3 months
+  const months=['Jul 2026','Aug 2026','Sep 2026']
+  document.getElementById('upcomingPayBody').innerHTML=months.map(m=>`
+    <tr>
+      <td>1 ${m}</td>
+      <td style="color:var(--gold)">${fmtMoney(total)}</td>
+      <td style="color:var(--muted)">Monthly premium – ${g.name} Grade (${STATE.members.length} members)</td>
+    </tr>`).join('')
 }
 
 function recordPayment(){
@@ -1429,7 +1419,7 @@ function saveProfile(){
   const name=document.getElementById('ep_name').value.trim()
   if(!name){showToast('⚠ Name cannot be empty.');return}
   USER.name=name
-  sessionStorage.setItem('mk_user',JSON.stringify(USER))
+  localStorage.setItem('mk_user',JSON.stringify(USER))
   closeModal('editProfileModal')
   showToast('✓ Profile updated.')
   init()

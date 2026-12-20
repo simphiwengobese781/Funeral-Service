@@ -862,7 +862,7 @@ body {
       </div>
       <div class="notif-bell">🔔<span class="notif-badge">3</span></div>
       <div class="topbar-date" id="topbarDate"></div>
-      <button class="btn-secondary" onclick="handleLogout()">Sign Out</button>
+      <button type="button" class="btn-secondary" onclick="handleLogout()">Sign Out</button>
     </div>
   </header>
 
@@ -1257,8 +1257,8 @@ function setDate() {
   if (el) el.textContent = new Date().toLocaleDateString('en-ZA', { weekday:'short', year:'numeric', month:'short', day:'numeric' });
 }
 function handleLogout() {
-  sessionStorage.removeItem('mk_user');
-  window.location.href = 'index.html';
+  clearSession();
+  window.location.replace('index.html');
 }
 function clearFields(ids) {
   ids.forEach(id => { const el = document.getElementById(id); if (!el) return; el.tagName === 'SELECT' ? (el.selectedIndex = 0) : (el.value = ''); });
@@ -1518,7 +1518,7 @@ function printReceipt(id) {
     <tr><td>Amount</td><td class="total">${formatMoney(p.amount)}</td></tr>
   </table>
   <div class="footer">Thank you for choosing MK Funeral Service.</div>
-  </body></html>`);
+  </${'body'}></${'html'}>`);
   win.document.close(); win.print();
 }
 async function deletePayment(id, ref) {

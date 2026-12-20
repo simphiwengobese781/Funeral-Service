@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Choose a Demo - MK Funeral Service</title>
+<style>
+  :root {
+    --bg: #0e0f0f;
+    --surface: #1a1b1c;
+    --border: #2a2b2c;
+    --gold: #c9a96e;
+    --text: #e8e4dc;
+    --muted: #8a8680;
+  }
+  * { box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    margin: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+  }
+  .chooser {
+    width: min(520px, 100%);
+    padding: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+  }
+  h1 { margin: 0 0 10px; color: var(--gold); }
+  p { margin: 0 0 28px; color: var(--muted); line-height: 1.6; }
+  .options { display: grid; gap: 14px; }
+  button {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--gold);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: var(--gold); color: var(--bg); }
+</style>
+</head>
+<body>
+  <main class="chooser">
+    <h1>Choose a Demo</h1>
+    <p>Explore MK Funeral Service as an administrator or as a customer.</p>
+    <div class="options">
+      <button type="button" onclick="startDemo('admin')">Demo as Admin</button>
+      <button type="button" onclick="startDemo('customer')">Demo as Customer</button>
+    </div>
+  </main>
+  <script>
+    function startDemo(role) {
+      sessionStorage.setItem('mk_demo', '1');
+      sessionStorage.setItem('mk_user', JSON.stringify({ role }));
+      window.location.replace(role === 'admin'
+        ? 'MK Funeral/frontend/admin.html'
+        : 'MK Funeral/frontend/clientDashboard.html');
+    }
+  </script>
+</body>
+</html>
