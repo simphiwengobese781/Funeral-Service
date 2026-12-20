@@ -387,18 +387,12 @@ body {
     <div class="form-footer">
       Don't have an account? <a href="signup.html">Create one here</a>
     </div>
-    <a href="../../Demo.html" class="btn-login demo-link">🎬 Just looking? Try the demo (no account needed)</a>
+    <a href="Demo.html" class="btn-login demo-link">🎬 Just looking? Try the demo (no account needed)</a>
   </div>
 </div>
 
 <script src="supabase.js"></script>
 <script>
-  // ── Redirect if already logged in ────────────────────────
-  const existing = getSession()
-  if (existing) {
-    window.location.href = existing.role === 'admin' ? 'admin.html' : 'clientDashboard.html'
-  }
-
   let currentRole = 'admin'
 
   function setRole(role) {

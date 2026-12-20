@@ -390,20 +390,14 @@ body {
     <button class="btn-signup" id="signupBtn" onclick="handleSignup()">Create My Account</button>
 
     <div class="form-footer">
-      Already have an account? <a href="login.html">Sign in here</a>
+      Already have an account? <a href="index.html">Sign in here</a>
     </div>
-    <a href="demo.html" style="display:block;text-align:center;margin-top:16px;padding:10px;border:1px dashed #c9a96e;border-radius:8px;color:#c9a96e;text-decoration:none;font-size:.82rem;font-weight:500">🎬 Just looking? Try the demo (no account needed)</a>
+    <a href="Demo.html" style="display:block;text-align:center;margin-top:16px;padding:10px;border:1px dashed #c9a96e;border-radius:8px;color:#c9a96e;text-decoration:none;font-size:.82rem;font-weight:500">🎬 Just looking? Try the demo (no account needed)</a>
   </div>
 </div>
 
 <script src="supabase.js"></script>
 <script>
-  // Redirect if already logged in
-  const existing = getSession()
-  if (existing) {
-    window.location.href = existing.role === 'admin' ? 'index.html' : 'clientDashboard.html'
-  }
-
   function checkStrength(pw) {
     const fill  = document.getElementById('strengthFill')
     const label = document.getElementById('strengthLabel')
@@ -505,7 +499,7 @@ body {
       // 5. Show success and redirect to login
       document.getElementById('successMsg').classList.add('show')
       btn.style.display = 'none'
-      setTimeout(() => { window.location.href = 'login.html' }, 2200)
+      setTimeout(() => { window.location.href = 'index.html' }, 2200)
 
     } catch (err) {
       btn.innerHTML = 'Create My Account'

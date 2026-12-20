@@ -203,7 +203,7 @@ console.log('✅ Supabase client loaded — MK Funeral Service')
 // ── Demo helpers ─────────────────────────────────────────────
 function exitDemo() {
   clearSession()
-  window.location.replace(DEMO_MODE ? '../../Demo.html' : LOGIN_PAGE)   // demo → back to the demo chooser
+  window.location.replace(DEMO_MODE ? 'Demo.html' : LOGIN_PAGE)   // demo → back to the demo chooser
 }
 
 if (DEMO_MODE) {
@@ -214,7 +214,7 @@ if (DEMO_MODE) {
       'background:rgba(24,25,25,.94);border:1px solid #c9a96e;color:#e0c48a;padding:7px 12px;border-radius:20px;' +
       'font:500 11px "DM Sans",sans-serif;letter-spacing:.04em;box-shadow:0 4px 16px rgba(0,0,0,.5)'
     b.innerHTML = '🎬 DEMO MODE <span style="color:#7a7772">· sample data</span>' +
-      '<a href="../../Demo.html" style="color:#c9a96e;text-decoration:none;border-left:1px solid #2a2b2c;padding-left:10px">Exit demo</a>'
+      '<a href="Demo.html" style="color:#c9a96e;text-decoration:none;border-left:1px solid #2a2b2c;padding-left:10px">Exit demo</a>'
     document.body.appendChild(b)
 
     // Relabel the Sign Out buttons
